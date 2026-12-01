@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: rasad
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - {environment: development, namespace: rasad-development, values: values-development.yaml}
+          - {environment: staging, namespace: rasad-staging, values: values-staging.yaml}
+          - {environment: production, namespace: rasad-production, values: values-production.yaml}
+  template:
+    metadata:
+      name: "rasad-{{environment}}"
+      labels: {app.kubernetes.io/name: rasad, rasad.io/environment: "{{environment}}"}
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/zuhdiemara/rasad.git
+        targetRevision: main
+        path: deploy/helm/rasad
+        helm:
+          valueFiles: ["../../gitops/{{values}}"]
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{namespace}}"
+      syncPolicy:
+        automated: {prune: true, selfHeal: true}
+        syncOptions: [CreateNamespace=true, PruneLast=true]
+      revisionHistoryLimit: 10

@@ -1,0 +1,1 @@
+{"concurrency":25,"elapsed_seconds":0.208565375,"failures":0,"p50_ms":9.043,"p95_ms":18.666,"p99_ms":35.047,"requests":500,"throughput_rps":2397.3298540086053}

@@ -1,0 +1,4 @@
+replicaCount: 2
+image: {repository: ghcr.io/zuhdiemara/rasad, tag: staging}
+autoscaling: {minReplicas: 2, maxReplicas: 4, targetCPUUtilizationPercentage: 70}
+config: {oidcIssuer: "", oidcClientId: "", oidcRedirectUrl: "", otlpEndpoint: "", existingSecret: rasad-secrets}

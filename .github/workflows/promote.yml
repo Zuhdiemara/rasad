@@ -1,0 +1,20 @@
+name: promote-environment
+on:
+  workflow_dispatch:
+    inputs:
+      environment: {description: "staging or production", required: true, type: choice, options: [staging, production]}
+      image_tag: {description: "Signed image tag", required: true, type: string}
+permissions: {contents: write, pull-requests: write}
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mikefarah/yq@v4.44.3
+        with: {cmd: "yq -i '.image.tag = \"${{ inputs.image_tag }}\"' deploy/gitops/values-${{ inputs.environment }}.yaml"}
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: "promote/${{ inputs.environment }}-${{ inputs.image_tag }}"
+          title: "Promote Rasad ${{ inputs.image_tag }} to ${{ inputs.environment }}"
+          commit-message: "chore: promote ${{ inputs.image_tag }} to ${{ inputs.environment }}"
+          body: "GitOps promotion. Merge approval is the deployment authorization; Argo CD reconciles and retains ten revisions for rollback."

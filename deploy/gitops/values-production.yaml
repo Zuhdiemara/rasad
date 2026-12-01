@@ -1,0 +1,4 @@
+replicaCount: 3
+image: {repository: ghcr.io/zuhdiemara/rasad, tag: production}
+autoscaling: {minReplicas: 3, maxReplicas: 10, targetCPUUtilizationPercentage: 65}
+config: {oidcIssuer: "", oidcClientId: "", oidcRedirectUrl: "", otlpEndpoint: "", existingSecret: rasad-secrets}

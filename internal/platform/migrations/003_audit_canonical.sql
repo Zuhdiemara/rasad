@@ -1,0 +1,1 @@
+ALTER TABLE audit_chain ADD COLUMN IF NOT EXISTS hash_payload BYTEA NOT NULL DEFAULT ''::bytea;

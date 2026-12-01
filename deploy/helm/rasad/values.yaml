@@ -1,0 +1,20 @@
+replicaCount: 2
+image:
+  repository: ghcr.io/zuhdiemara/rasad
+  tag: latest
+  pullPolicy: IfNotPresent
+service:
+  port: 80
+resources:
+  requests: {cpu: 100m, memory: 64Mi}
+  limits: {cpu: 500m, memory: 256Mi}
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 8
+  targetCPUUtilizationPercentage: 70
+config:
+  oidcIssuer: ""
+  oidcClientId: ""
+  oidcRedirectUrl: ""
+  otlpEndpoint: ""
+  existingSecret: rasad-secrets

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Rasad AI platform control plane">
+  <title>Rasad · AI control plane</title>
+  <link rel="icon" href="/assets/rasad-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/proof.css">
+  <link rel="stylesheet" href="/auth.css">
+  <link rel="stylesheet" href="/motion.css">
+</head>
+<body>
+  <div class="login-screen" id="login-screen" hidden>
+    <section class="login-card"><span class="mark">ر</span><p class="eyebrow">RASAD ACCESS</p><h1>Choose a demo identity</h1><p>Each identity has a different permission boundary. Sessions are signed, HTTP-only, and expire after eight hours.</p><a class="sso" id="sso-login" href="/api/auth/oidc" hidden>Continue with enterprise SSO →</a><div class="role-buttons"><button data-role="viewer">Noura <small>Viewer · dashboards</small></button><button data-role="operator">Omar <small>Operator · routes and evaluations</small></button><button data-role="release_manager">Reem <small>Release manager · request and approve</small></button><button data-role="platform_admin">Zohdi <small>Platform admin · full access</small></button></div></section>
+  </div>
+  <aside class="rail">
+    <a class="brand" href="#"><img src="/assets/rasad-wordmark.svg" alt="Rasad — AI Control Plane"></a>
+    <nav aria-label="Primary">
+      <a class="active" href="#overview">Overview</a>
+      <a href="#fleet">Agent fleet</a>
+      <a href="#router">Policy router</a>
+      <a href="#traces">Live traces</a>
+    </nav>
+    <div class="rail-foot"><span class="pulse"></span> Platform operational<br><small>Riyadh · sa-riyadh-1</small></div>
+  </aside>
+
+  <main>
+    <header>
+      <div><p class="eyebrow" id="current-date"></p><h1>Good morning, Platform team.</h1><p>One governed path from an agent prototype to production.</p></div>
+      <div class="header-actions"><span id="current-user" class="user-chip"></span><button id="logout" class="icon-button" aria-label="Sign out">⇥</button><button id="refresh" class="icon-button" aria-label="Refresh data">↻</button></div>
+    </header>
+
+    <section class="hero-visual" aria-label="Rasad control plane">
+      <picture><source srcset="/assets/rasad-control-plane-hero.webp" type="image/webp"><img src="/assets/rasad-control-plane-hero.png" alt="Five AI services passing through a secure policy gateway to Saudi and global model regions"></picture>
+      <div class="hero-copy"><span class="hero-kicker">GOVERNED AI INFRASTRUCTURE</span><h2>One safe path to production.</h2><p>Identity, policy, evaluation, approval, and evidence around every agent decision.</p><div class="hero-proof"><span>Saudi residency</span><span>Two-person approval</span><span>Live evaluation</span></div></div>
+    </section>
+
+    <section id="overview" class="metric-grid" aria-label="Platform overview">
+      <article><span>AGENTS</span><strong id="agents">—</strong><small id="healthy">Loading fleet</small></article>
+      <article><span>REQUESTS · 24H</span><strong id="requests">—</strong><small>Across every gateway</small></article>
+      <article><span>AI COST · 24H</span><strong id="cost">—</strong><small>Estimated, including fallback</small></article>
+      <article><span>EVALUATION GATES</span><strong id="gates">—</strong><small>Required before production</small></article>
+    </section>
+
+    <section class="section-head" id="fleet"><div><p class="eyebrow">CATALOG</p><h2>Agent fleet</h2></div><span class="tag">Policy synced</span></section>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Agent</th><th>Environment</th><th>Data policy</th><th>Evaluation</th><th>p95</th><th>24h</th><th>Status</th></tr></thead>
+        <tbody id="agent-rows"><tr><td colspan="7">Loading…</td></tr></tbody>
+      </table>
+    </div>
+
+    <section class="panel proof" id="proof">
+      <div class="section-head"><div><p class="eyebrow">LIVE PROOF</p><h2>Connected systems</h2></div><span class="tag" id="integration-status">Checking…</span></div>
+      <div class="proof-grid">
+        <div><h3>Nizam retrieval</h3><p class="muted">Search the live 335-article Saudi law index through Rasad’s adapter.</p><button class="action" id="test-nizam">Search annual leave <span>→</span></button><div class="proof-result" id="nizam-result">Not run yet.</div></div>
+        <div><h3>Miyar release gate</h3><p class="muted">Run five live legal-AI cases, store the evidence, and update Nizam’s deployment gate.</p><button class="action" id="test-miyar">Run evaluation <span>→</span></button><div class="proof-result" id="miyar-result">Not run yet.</div></div>
+      </div>
+    </section>
+
+    <section class="panel approvals" id="approvals">
+      <div class="section-head"><div><p class="eyebrow">CHANGE CONTROL</p><h2>Production approvals</h2></div><span class="tag" id="slo-status">SLO loading…</span></div>
+      <div id="approval-list" class="approval-list"><p class="muted">No deployment requests.</p></div>
+      <button class="action" id="request-deployment">Request Nizam v1.9.1 production release <span>→</span></button>
+    </section>
+
+    <div class="split">
+      <section class="panel" id="router">
+        <div class="section-head"><div><p class="eyebrow">POLICY ENGINE</p><h2>Test a route</h2></div></div>
+        <p class="muted">Rasad selects the lowest-cost healthy provider that satisfies data classification, residency, capability, and budget.</p>
+        <form id="route-form">
+          <label>Agent<select id="route-agent" name="agent_id"></select></label>
+          <label>Maximum cost / 1K tokens<input name="max_cost_sar_per_1k" type="number" min="0" step="0.1" value="7"></label>
+          <label class="check"><input name="require_saudi" type="checkbox"> Force Saudi residency</label>
+          <button type="submit">Evaluate route <span>→</span></button>
+        </form>
+        <div id="route-result" class="result empty">No policy decision yet.</div>
+      </section>
+
+      <section class="panel" id="traces">
+        <div class="section-head"><div><p class="eyebrow">AUDIT</p><h2>Recent decisions</h2></div><span class="live"><i></i> LIVE</span></div>
+        <div id="trace-list" class="trace-list"><p class="muted">Use the router to create a trace.</p></div>
+      </section>
+    </div>
+
+    <footer>Synthetic operations data · Rasad never sends prompts from this demo · <span>Built in Riyadh</span></footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
