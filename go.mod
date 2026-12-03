@@ -1,6 +1,6 @@
 module github.com/zuhdiemara/rasad
 
-go 1.23
+go 1.26.0
 
 require (
 	github.com/coreos/go-oidc/v3 v3.11.0
@@ -8,7 +8,7 @@ require (
 	go.opentelemetry.io/otel v1.32.0
 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.30.0
 	go.opentelemetry.io/otel/sdk v1.30.0
-	golang.org/x/oauth2 v0.23.0
+	golang.org/x/oauth2 v0.38.0
 )
 
 require (
