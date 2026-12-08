@@ -34,5 +34,5 @@ jobs:
       - run: cosign sign --yes "${IMAGE}@${{ steps.build.outputs.digest }}"
       - uses: actions/attest-build-provenance@v2
         with: {subject-name: "${{ env.IMAGE }}", subject-digest: "${{ steps.build.outputs.digest }}", push-to-registry: true}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: {name: rasad-sbom, path: rasad.spdx.json}
