@@ -28,7 +28,7 @@ jobs:
         with: {context: ., push: true, tags: "${{ steps.meta.outputs.tags }}", labels: "${{ steps.meta.outputs.labels }}"}
       - uses: anchore/sbom-action@v0
         with: {image: "${{ env.IMAGE }}@${{ steps.build.outputs.digest }}", format: spdx-json, output-file: rasad.spdx.json}
-      - uses: aquasecurity/trivy-action@0.28.0
+      - uses: aquasecurity/trivy-action@v0.36.0
         with: {image-ref: "${{ env.IMAGE }}@${{ steps.build.outputs.digest }}", severity: "CRITICAL,HIGH", exit-code: "1", ignore-unfixed: true}
       - uses: sigstore/cosign-installer@v3.8.1
       - run: cosign sign --yes "${IMAGE}@${{ steps.build.outputs.digest }}"
